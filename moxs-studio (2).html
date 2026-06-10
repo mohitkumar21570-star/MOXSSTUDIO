@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MOXS STUDIO – All-in-One Creative Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:    #000000;
+    --deep:     #080808;
+    --card:     #0D0D0D;
+    --blue:     #00AAFF;
+    --cyan:     #00C8FF;
+    --neon:     #00E5FF;
+    --gold:     #FFD700;
+    --orange:   #FF8C00;
+    --purple:   #AA44FF;
+    --green:    #00FF88;
+    --pink:     #FF44AA;
+    --white:    #FFFFFF;
+    --muted:    rgba(0,170,255,0.5);
+    --border:   rgba(0,170,255,0.18);
+    --border2:  rgba(0,170,255,0.35);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+  /* ── GRID OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,170,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,170,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 70px;
+    background: rgba(2,11,24,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: var(--black) !important;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: 1px;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(0,100,255,0.12); top: -100px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(0,200,255,0.08); bottom: -50px; right: -100px; }
+  .orb3 { width: 300px; height: 300px; background: rgba(170,68,255,0.07); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,170,255,0.08);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 32px;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.7); }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(48px, 8vw, 92px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero-title .glow-text {
+    background: linear-gradient(135deg, var(--white) 30%, var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-title .blue-text {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-desc {
+    max-width: 580px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 48px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 64px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: var(--black);
+    border: none;
+    padding: 16px 40px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,170,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,170,255,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--border2);
+    padding: 16px 40px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline:hover { background: rgba(0,170,255,0.08); border-color: var(--cyan); }
+
+  /* Stats strip */
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-stats::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+  }
+  .stat {
+    text-align: center;
+    background: rgba(7,21,37,0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 32px;
+    backdrop-filter: blur(8px);
+  }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+  .section-pad { padding: 100px 48px; }
+  .section-center { text-align: center; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    max-width: 560px;
+    margin: 0 auto 60px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2), transparent);
+    margin: 0 48px;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent, var(--blue));
+    border-radius: 16px 16px 0 0;
+  }
+  .service-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+
+  .service-card[data-color="blue"] { --accent: var(--blue); }
+  .service-card[data-color="orange"] { --accent: var(--orange); }
+  .service-card[data-color="green"] { --accent: var(--green); }
+  .service-card[data-color="purple"] { --accent: var(--purple); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+  }
+
+  .service-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: rgba(0,170,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+  }
+
+  /* ── OFFER BADGE ── */
+  .offer-section {
+    padding: 80px 48px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .offer-card {
+    position: relative;
+    background: linear-gradient(135deg, #0C0800, #1A1000);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    padding: 60px 80px;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,215,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .offer-badge-ring {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    background: rgba(255,215,0,0.05);
+    position: relative;
+  }
+  .offer-badge-ring::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,215,0,0.25);
+  }
+
+  .offer-fire { font-size: 28px; line-height: 1; }
+
+  .offer-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,215,0,0.8);
+    margin-top: 4px;
+  }
+
+  .offer-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .offer-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .offer-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  .offer-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .offer-feat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+  }
+  .feat-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(0,255,136,0.15);
+    border: 1px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* ── PROCESS ── */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .process-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(0,170,255,0.3), rgba(0,200,255,0.1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .step-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── PORTFOLIO PREVIEW ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .portfolio-item {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    aspect-ratio: 16/10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  .portfolio-item:hover { border-color: var(--border2); }
+  .portfolio-item.tall { grid-row: span 2; aspect-ratio: unset; }
+
+  .portfolio-screen {
+    width: 85%; height: 82%;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Browser mockup */
+  .browser-bar {
+    height: 24px;
+    background: rgba(10,30,53,0.95);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .d-red { background: #FF5F57; }
+  .d-yellow { background: #FFBD2E; }
+  .d-green { background: #28CA41; }
+  .browser-body { flex: 1; padding: 10px; overflow: hidden; }
+
+  /* Thumbnail preview style */
+  .thumb-preview {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .portfolio-label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .author-role { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .pricing-card:hover { border-color: var(--border2); }
+  .pricing-card.featured {
+    border-color: var(--blue);
+    background: linear-gradient(160deg, #071525, #0A1E35);
+  }
+
+  .pricing-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pricing-plan {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+  }
+
+  .pricing-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .pricing-price span { font-size: 20px; color: rgba(255,255,255,0.5); }
+
+  .pricing-period {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 28px;
+  }
+
+  .pricing-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,170,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 48px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+
+  .footer-brand-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 24px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(0,170,255,0.08);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .social-btn:hover { background: rgba(0,170,255,0.15); border-color: var(--border2); }
+
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cyan); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .section-pad { padding: 60px 20px; }
+    .offer-card { padding: 40px 24px; }
+    .offer-price { font-size: 52px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item.tall { grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .divider { margin: 0 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 16px; }
+    .stat { padding: 14px 20px; }
+    .stat-num { font-size: 24px; }
+  }
+
+  /* Scroll animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">MOXS STUDIO</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Try for ₹10</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    All-in-One Creative Studio
+  </div>
+
+  <h1 class="hero-title">
+    <span class="glow-text">MOXS</span><br/>
+    <span class="blue-text">STUDIO</span>
+  </h1>
+
+  <p class="hero-sub">Design · Build · Grow</p>
+
+  <p class="hero-desc">
+    We craft stunning visuals, immersive websites, and scroll-stopping content
+    that transforms brands into movements. From your first idea to a finished product —
+    we handle it all.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">🔥 Try for Just ₹10</a>
+    <a href="#work" class="btn-outline">View Our Work →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">48hr</div>
+      <div class="stat-label">Avg. Delivery</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="section-center">
+    <span class="section-eyebrow">What We Do</span>
+    <h2 class="section-title">Creative services<br/>built to impress</h2>
+    <p class="section-desc">From pixel-perfect thumbnails to full-stack websites — we deliver work that speaks for itself.</p>
+  </div>
+
+  <div class="services-grid fade-up">
+    <div class="service-card" data-color="blue">
+      <div class="service-icon">🎬</div>
+      <h3 class="service-name">Video Editing</h3>
+      <p class="service-desc">Cinematic cuts, color grading, motion graphics, and transitions that keep viewers hooked from first frame to last.</p>
+      <div class="service-tags">
+        <span class="tag">YouTube Reels</span>
+        <span class="tag">Color Grade</span>
+        <span class="tag">Motion FX</span>
+        <span class="tag">Shorts</span>
+      </div>
+    </div>
+
+    <div class="service-card" data-color="orange">
+      <div class="service-icon">🎨</div>
+      <h3 class="service-name">Thumbnail Designing</h3>
+      <p class="service-desc">High-CTR thumbnails crafted with bold typography, vibrant palettes, and compositions that demand the click.</p>
+      <div class="service-tags">
+        <span class="tag">YouTube</span>
+        <span class="tag">Gaming</span>
+        <span class="tag">Podcast</span>
+        <span class="tag">Vlog</span>
+      </div>
+    </div>
+
+    <div class="service-card" data-color="green">
+      <div class="service-icon">💻</div>
+      <h3 class="service-name">Website Development</h3>
+      <p class="service-desc">Modern, mobile-first websites that load fast and convert visitors into customers. Custom-built for your brand.</p>
+      <div class="service-tags">
+        <span class="tag">Landing Page</span>
+        <span class="tag">Portfolio</span>
+        <span class="tag">E-Commerce</span>
+        <span class="tag">SEO</span>
+      </div>
+    </div>
+
+    <div class="service-card" data-color="purple">
+      <div class="service-icon">📱</div>
+      <h3 class="service-name">Graphic Designing</h3>
+      <p class="service-desc">Brand identity, social media graphics, posters, and marketing collateral that make your brand unmistakable.</p>
+      <div class="service-tags">
+        <span class="tag">Logo</span>
+        <span class="tag">Brand Kit</span>
+        <span class="tag">Social Posts</span>
+        <span class="tag">Banners</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OFFER BADGE -->
+<section class="offer-section" id="trial">
+  <div class="offer-card fade-up">
+    <div class="offer-badge-ring">
+      <div class="offer-fire">🔥</div>
+      <div style="font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:rgba(255,215,0,0.7);letter-spacing:2px;margin-top:2px;">TRIAL</div>
+      <div class="offer-price">₹10</div>
+    </div>
+
+    <h2 class="offer-title">Try Before You Commit</h2>
+    <p class="offer-sub">
+      Experience the MOXS STUDIO difference with a real sample of our work —
+      for only ₹10. No contracts. No risk. Just results.
+    </p>
+
+    <div class="offer-features">
+      <div class="offer-feat"><span class="feat-check">✓</span> Professional Quality</div>
+      <div class="offer-feat"><span class="feat-check">✓</span> Fast Delivery</div>
+      <div class="offer-feat"><span class="feat-check">✓</span> Creative &amp; Modern</div>
+      <div class="offer-feat"><span class="feat-check">✓</span> Revision Support</div>
+      <div class="offer-feat"><span class="feat-check">✓</span> Direct Communication</div>
+      <div class="offer-feat"><span class="feat-check">✓</span> No Hidden Fees</div>
+    </div>
+
+    <a href="#contact" class="btn-primary" style="font-size:16px;padding:18px 56px;">Claim Your ₹10 Trial</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTFOLIO PREVIEW -->
+<section id="work" class="section-pad">
+  <div class="section-center">
+    <span class="section-eyebrow">Portfolio</span>
+    <h2 class="section-title">Work we're proud of</h2>
+    <p class="section-desc">Real samples of thumbnails, videos, websites &amp; graphics we've created for creators and brands.</p>
+  </div>
+
+  <!-- THUMBNAIL SAMPLES -->
+  <div style="margin-bottom:60px;">
+    <p style="text-align:center;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#00AAFF;margin-bottom:28px;">🎨 YouTube Thumbnail Samples</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto;" class="fade-up">
+
+      <!-- Gaming Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(170,68,255,0.4);cursor:pointer;transition:transform 0.2s;position:relative;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(135deg,#0D0520,#1A0840,#2D1060);padding:0;aspect-ratio:16/9;display:flex;align-items:stretch;position:relative;overflow:hidden;">
+          <!-- BG glow circles -->
+          <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(170,68,255,0.5),transparent);top:-40px;right:-40px;"></div>
+          <div style="position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(0,170,255,0.3),transparent);bottom:-30px;left:20px;"></div>
+          <!-- Left: big text area -->
+          <div style="flex:1;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;z-index:1;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:3px;color:#AA44FF;text-transform:uppercase;margin-bottom:4px;">SEASON FINALE</div>
+            <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:#fff;line-height:1.1;text-shadow:0 0 20px rgba(170,68,255,0.8);">I BEAT<br/>THE<br/>IMPOSSIBLE</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:6px;">LEVEL 999 BOSS</div>
+          </div>
+          <!-- Right: character placeholder -->
+          <div style="width:120px;display:flex;align-items:flex-end;justify-content:center;z-index:1;padding-bottom:0;">
+            <div style="width:90px;height:110px;background:linear-gradient(180deg,#AA44FF,#6600CC);border-radius:50% 50% 0 0;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 30px rgba(170,68,255,0.6);">🎮</div>
+          </div>
+          <!-- Shock badge -->
+          <div style="position:absolute;top:8px;right:8px;background:#FF4400;color:#fff;font-size:8px;font-weight:900;padding:4px 8px;border-radius:4px;letter-spacing:1px;">INSANE!</div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Gaming Thumbnail</span>
+          <span style="font-size:10px;color:#AA44FF;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+      <!-- Tech/Motivation Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(0,200,255,0.4);cursor:pointer;transition:transform 0.2s;position:relative;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(120deg,#000,#050F1E,#020B18);aspect-ratio:16/9;display:flex;align-items:center;position:relative;overflow:hidden;">
+          <!-- Grid lines -->
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,170,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,170,255,0.08) 1px,transparent 1px);background-size:25px 25px;"></div>
+          <!-- Glow center -->
+          <div style="position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,255,0.15),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+          <div style="padding:20px;z-index:1;width:100%;">
+            <div style="font-size:8px;font-weight:700;letter-spacing:3px;color:#00C8FF;text-transform:uppercase;margin-bottom:8px;">💡 MUST WATCH</div>
+            <div style="font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:8px;">I MADE ₹1 LAKH<br/><span style="color:#00C8FF;">IN 30 DAYS</span></div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.45);">Complete breakdown &amp; strategy</div>
+            <div style="margin-top:12px;display:flex;gap:6px;">
+              <span style="background:rgba(0,200,255,0.15);border:1px solid rgba(0,200,255,0.4);color:#00C8FF;font-size:8px;padding:3px 8px;border-radius:4px;">YOUTUBE</span>
+              <span style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);color:#FFD700;font-size:8px;padding:3px 8px;border-radius:4px;">TRENDING</span>
+            </div>
+          </div>
+          <!-- Right icon -->
+          <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:48px;opacity:0.8;">💻</div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Finance / Tech</span>
+          <span style="font-size:10px;color:#00C8FF;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+      <!-- Vlog / Lifestyle Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,140,0,0.4);cursor:pointer;transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(135deg,#1A0800,#2D1200,#1A0800);aspect-ratio:16/9;display:flex;align-items:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,0.35),transparent);top:-50px;left:-50px;"></div>
+          <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.2),transparent);bottom:-40px;right:-20px;"></div>
+          <div style="padding:20px;z-index:1;">
+            <div style="display:inline-block;background:#FF4400;color:#fff;font-size:8px;font-weight:900;padding:3px 10px;border-radius:3px;letter-spacing:1px;margin-bottom:8px;">🔴 NEW VIDEO</div>
+            <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:6px;">24 HOURS IN<br/><span style="color:#FF8C00;">MUMBAI</span> 🔥</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);">You won't believe what happened...</div>
+          </div>
+          <div style="position:absolute;right:14px;bottom:0;font-size:52px;">🌆</div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Vlog / Travel</span>
+          <span style="font-size:10px;color:#FF8C00;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+      <!-- Educational Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(0,255,136,0.35);cursor:pointer;transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(135deg,#020F06,#041A0A,#020F06);aspect-ratio:16/9;display:flex;align-items:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,0.12),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+          <div style="padding:18px;z-index:1;width:65%;">
+            <div style="font-size:8px;font-weight:700;letter-spacing:2px;color:#00FF88;text-transform:uppercase;margin-bottom:6px;">FREE COURSE</div>
+            <div style="font-family:'Orbitron',monospace;font-size:17px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:8px;">LEARN<br/><span style="color:#00FF88;">CODING</span><br/>IN 7 DAYS</div>
+            <div style="background:rgba(0,255,136,0.12);border:1px solid rgba(0,255,136,0.3);border-radius:6px;padding:4px 10px;display:inline-block;">
+              <span style="font-size:9px;color:#00FF88;font-weight:700;">★ 4.9 RATING</span>
+            </div>
+          </div>
+          <div style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:50px;">💡</div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Education</span>
+          <span style="font-size:10px;color:#00FF88;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+      <!-- Fitness Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,68,170,0.4);cursor:pointer;transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(135deg,#1A0010,#300020,#1A0010);aspect-ratio:16/9;display:flex;align-items:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,68,170,0.35),transparent);top:-60px;right:-40px;"></div>
+          <div style="padding:18px;z-index:1;">
+            <div style="font-size:8px;font-weight:700;letter-spacing:2px;color:#FF44AA;text-transform:uppercase;margin-bottom:6px;">30 DAY CHALLENGE</div>
+            <div style="font-family:'Orbitron',monospace;font-size:19px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:8px;">LOSE 10 KG<br/><span style="color:#FF44AA;">GUARANTEED</span></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span style="background:rgba(255,68,170,0.15);border:1px solid rgba(255,68,170,0.4);color:#FF44AA;font-size:8px;padding:2px 7px;border-radius:3px;">NO GYM</span>
+              <span style="background:rgba(255,68,170,0.15);border:1px solid rgba(255,68,170,0.4);color:#FF44AA;font-size:8px;padding:2px 7px;border-radius:3px;">FREE PLAN</span>
+            </div>
+          </div>
+          <div style="position:absolute;right:12px;bottom:0;font-size:48px;">💪</div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Fitness / Health</span>
+          <span style="font-size:10px;color:#FF44AA;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+      <!-- Podcast Thumbnail -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,0.35);cursor:pointer;transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.02)'" onmouseleave="this.style.transform='scale(1)'">
+        <div style="background:linear-gradient(135deg,#100A00,#1A1000,#100A00);aspect-ratio:16/9;display:flex;align-items:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.2),transparent);bottom:-40px;left:-30px;"></div>
+          <!-- Mic icon area -->
+          <div style="width:80px;display:flex;justify-content:center;z-index:1;padding-left:16px;font-size:44px;">🎙️</div>
+          <div style="flex:1;padding:16px;z-index:1;">
+            <div style="font-size:8px;font-weight:700;letter-spacing:2px;color:#FFD700;text-transform:uppercase;margin-bottom:5px;">EP. 47 | PODCAST</div>
+            <div style="font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:8px;">HOW I BUILT A<br/><span style="color:#FFD700;">₹1CR BRAND</span><br/>FROM ZERO</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.45);">ft. Startup Founder</div>
+          </div>
+        </div>
+        <div style="background:#0D0D0D;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;">Podcast</span>
+          <span style="font-size:10px;color:#FFD700;font-weight:600;">✓ High CTR</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VIDEO EDITING SAMPLES -->
+  <div style="margin-bottom:60px;">
+    <p style="text-align:center;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#00AAFF;margin-bottom:28px;">🎬 Video Editing Samples</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto;" class="fade-up">
+
+      <!-- Cinematic Reel -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(0,170,255,0.3);background:#080808;">
+        <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#020B18,#050F1E);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <!-- Fake timeline at bottom -->
+          <div style="position:absolute;bottom:0;left:0;right:0;height:36px;background:rgba(0,0,0,0.8);border-top:1px solid rgba(0,170,255,0.2);display:flex;align-items:center;padding:0 10px;gap:6px;">
+            <div style="width:16px;height:16px;background:#00AAFF;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;">▶</div>
+            <div style="flex:1;height:4px;background:#222;border-radius:2px;position:relative;">
+              <div style="position:absolute;left:0;top:0;width:40%;height:100%;background:linear-gradient(90deg,#00AAFF,#00C8FF);border-radius:2px;"></div>
+              <div style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #00AAFF;"></div>
+            </div>
+            <span style="font-size:8px;color:rgba(255,255,255,0.5);">2:34</span>
+          </div>
+          <!-- Track lanes -->
+          <div style="position:absolute;top:8px;left:8px;right:8px;">
+            <div style="height:6px;background:rgba(0,170,255,0.4);border-radius:2px;margin-bottom:3px;width:90%;"></div>
+            <div style="height:6px;background:rgba(170,68,255,0.3);border-radius:2px;margin-bottom:3px;width:70%;"></div>
+            <div style="height:6px;background:rgba(255,215,0,0.3);border-radius:2px;margin-bottom:3px;width:55%;"></div>
+            <div style="height:4px;background:rgba(0,255,136,0.2);border-radius:2px;width:80%;"></div>
+          </div>
+          <!-- Center play area -->
+          <div style="background:rgba(0,0,0,0.5);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,170,255,0.6);font-size:20px;">▶</div>
+          <!-- Effects labels -->
+          <div style="position:absolute;top:50px;right:10px;display:flex;flex-direction:column;gap:4px;">
+            <span style="background:rgba(170,68,255,0.2);border:1px solid rgba(170,68,255,0.4);color:#AA44FF;font-size:8px;padding:2px 6px;border-radius:3px;">COLOR GRADE</span>
+            <span style="background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.3);color:#00C8FF;font-size:8px;padding:2px 6px;border-radius:3px;">MOTION FX</span>
+            <span style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:#FFD700;font-size:8px;padding:2px 6px;border-radius:3px;">SUBTITLES</span>
+          </div>
+        </div>
+        <div style="padding:12px 16px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:4px;">Cinematic Reel Edit</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Color grading · Motion graphics · Sound design</div>
+        </div>
+      </div>
+
+      <!-- YouTube Long Form -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,68,0,0.3);background:#080808;">
+        <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#110400,#1A0600);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:36px;background:rgba(0,0,0,0.85);border-top:1px solid rgba(255,68,0,0.2);display:flex;align-items:center;padding:0 10px;gap:6px;">
+            <div style="width:16px;height:16px;background:#FF4400;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;">▶</div>
+            <div style="flex:1;height:4px;background:#222;border-radius:2px;position:relative;">
+              <div style="position:absolute;left:0;top:0;width:65%;height:100%;background:#FF4400;border-radius:2px;"></div>
+            </div>
+            <span style="font-size:8px;color:rgba(255,255,255,0.5);">18:47</span>
+          </div>
+          <div style="position:absolute;top:8px;left:8px;right:8px;">
+            <div style="height:6px;background:rgba(255,68,0,0.5);border-radius:2px;margin-bottom:3px;width:100%;"></div>
+            <div style="height:6px;background:rgba(255,140,0,0.3);border-radius:2px;margin-bottom:3px;width:85%;"></div>
+            <div style="height:4px;background:rgba(255,215,0,0.25);border-radius:2px;width:70%;"></div>
+          </div>
+          <!-- YouTube logo badge -->
+          <div style="background:rgba(0,0,0,0.6);border-radius:8px;padding:8px 14px;border:1px solid rgba(255,68,0,0.4);text-align:center;">
+            <div style="font-size:20px;margin-bottom:2px;">▶️</div>
+            <div style="font-size:10px;font-weight:700;color:#FF4400;letter-spacing:1px;">YOUTUBE</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.4);">Long-form Edit</div>
+          </div>
+          <div style="position:absolute;top:50px;right:10px;display:flex;flex-direction:column;gap:4px;">
+            <span style="background:rgba(255,68,0,0.15);border:1px solid rgba(255,68,0,0.4);color:#FF6600;font-size:8px;padding:2px 6px;border-radius:3px;">JUMP CUTS</span>
+            <span style="background:rgba(255,140,0,0.1);border:1px solid rgba(255,140,0,0.3);color:#FF8C00;font-size:8px;padding:2px 6px;border-radius:3px;">B-ROLL</span>
+            <span style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:#FFD700;font-size:8px;padding:2px 6px;border-radius:3px;">CAPTIONS</span>
+          </div>
+        </div>
+        <div style="padding:12px 16px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:4px;">YouTube Long-form Video</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Cuts · B-roll · Captions · Transitions</div>
+        </div>
+      </div>
+
+      <!-- Instagram Reels -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,68,170,0.3);background:#080808;">
+        <div style="aspect-ratio:16/9;background:linear-gradient(135deg,#180010,#250018);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:36px;background:rgba(0,0,0,0.85);border-top:1px solid rgba(255,68,170,0.2);display:flex;align-items:center;padding:0 10px;gap:6px;">
+            <div style="width:16px;height:16px;background:#FF44AA;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;">▶</div>
+            <div style="flex:1;height:4px;background:#222;border-radius:2px;position:relative;">
+              <div style="position:absolute;left:0;top:0;width:30%;height:100%;background:#FF44AA;border-radius:2px;"></div>
+            </div>
+            <span style="font-size:8px;color:rgba(255,255,255,0.5);">0:30</span>
+          </div>
+          <div style="position:absolute;top:8px;left:8px;right:8px;">
+            <div style="height:5px;background:rgba(255,68,170,0.5);border-radius:2px;margin-bottom:3px;"></div>
+            <div style="height:5px;background:rgba(170,68,255,0.4);border-radius:2px;margin-bottom:3px;width:80%;"></div>
+            <div style="height:5px;background:rgba(255,140,0,0.3);border-radius:2px;width:60%;"></div>
+          </div>
+          <div style="background:rgba(0,0,0,0.6);border-radius:8px;padding:8px 14px;border:1px solid rgba(255,68,170,0.4);text-align:center;">
+            <div style="font-size:20px;margin-bottom:2px;">📱</div>
+            <div style="font-size:10px;font-weight:700;color:#FF44AA;letter-spacing:1px;">REELS</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.4);">Viral Edit</div>
+          </div>
+          <div style="position:absolute;top:50px;right:10px;display:flex;flex-direction:column;gap:4px;">
+            <span style="background:rgba(255,68,170,0.15);border:1px solid rgba(255,68,170,0.4);color:#FF44AA;font-size:8px;padding:2px 6px;border-radius:3px;">TRENDING</span>
+            <span style="background:rgba(170,68,255,0.1);border:1px solid rgba(170,68,255,0.3);color:#AA44FF;font-size:8px;padding:2px 6px;border-radius:3px;">HOOKS</span>
+            <span style="background:rgba(255,140,0,0.1);border:1px solid rgba(255,140,0,0.3);color:#FF8C00;font-size:8px;padding:2px 6px;border-radius:3px;">MUSIC SYNC</span>
+          </div>
+        </div>
+        <div style="padding:12px 16px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:4px;">Instagram / Shorts Reel</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Hook · Trending audio · Viral-first format</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEBSITE SAMPLES -->
+  <div>
+    <p style="text-align:center;font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#00AAFF;margin-bottom:28px;">💻 Website Design Samples</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1200px;margin:0 auto;" class="fade-up">
+
+      <!-- SaaS Landing Page -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(0,170,255,0.35);">
+        <div style="background:#080808;padding:0;">
+          <!-- Browser chrome -->
+          <div style="background:#111;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #1a1a1a;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#28CA41;"></div>
+            <div style="flex:1;background:#1a1a1a;border-radius:4px;height:16px;margin:0 8px;display:flex;align-items:center;padding:0 8px;">
+              <span style="font-size:8px;color:rgba(255,255,255,0.3);">moxsstudio.com</span>
+            </div>
+          </div>
+          <!-- Page content mockup -->
+          <div style="background:linear-gradient(180deg,#020B18,#000);padding:16px;">
+            <!-- Nav -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <div style="width:60px;height:8px;background:linear-gradient(90deg,#00AAFF,#00C8FF);border-radius:4px;"></div>
+              <div style="display:flex;gap:10px;">
+                <div style="width:30px;height:6px;background:rgba(255,255,255,0.15);border-radius:3px;"></div>
+                <div style="width:30px;height:6px;background:rgba(255,255,255,0.15);border-radius:3px;"></div>
+                <div style="width:40px;height:16px;background:linear-gradient(135deg,#00AAFF,#00C8FF);border-radius:4px;"></div>
+              </div>
+            </div>
+            <!-- Hero -->
+            <div style="text-align:center;margin-bottom:16px;">
+              <div style="width:70%;height:10px;background:rgba(255,255,255,0.7);border-radius:4px;margin:0 auto 8px;"></div>
+              <div style="width:55%;height:10px;background:linear-gradient(90deg,#00AAFF,#00C8FF);border-radius:4px;margin:0 auto 12px;"></div>
+              <div style="width:80%;height:5px;background:rgba(255,255,255,0.2);border-radius:2px;margin:0 auto 5px;"></div>
+              <div style="width:65%;height:5px;background:rgba(255,255,255,0.15);border-radius:2px;margin:0 auto 14px;"></div>
+              <div style="display:flex;gap:8px;justify-content:center;">
+                <div style="width:70px;height:22px;background:linear-gradient(135deg,#00AAFF,#00C8FF);border-radius:5px;"></div>
+                <div style="width:70px;height:22px;background:transparent;border:1px solid rgba(0,170,255,0.4);border-radius:5px;"></div>
+              </div>
+            </div>
+            <!-- Feature cards -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+              <div style="background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2);border-radius:6px;padding:8px;">
+                <div style="width:14px;height:14px;background:rgba(0,170,255,0.3);border-radius:3px;margin-bottom:5px;"></div>
+                <div style="width:80%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:4px;"></div>
+                <div style="width:100%;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;"></div>
+              </div>
+              <div style="background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2);border-radius:6px;padding:8px;">
+                <div style="width:14px;height:14px;background:rgba(0,200,255,0.3);border-radius:3px;margin-bottom:5px;"></div>
+                <div style="width:70%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:4px;"></div>
+                <div style="width:90%;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;"></div>
+              </div>
+              <div style="background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2);border-radius:6px;padding:8px;">
+                <div style="width:14px;height:14px;background:rgba(170,68,255,0.3);border-radius:3px;margin-bottom:5px;"></div>
+                <div style="width:75%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:4px;"></div>
+                <div style="width:85%;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0D0D0D;padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:2px;">SaaS / Agency Landing Page</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Modern · Dark theme · Conversion-optimized</div>
+        </div>
+      </div>
+
+      <!-- E-Commerce -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(0,255,136,0.3);">
+        <div style="background:#080808;">
+          <div style="background:#111;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #1a1a1a;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#28CA41;"></div>
+            <div style="flex:1;background:#1a1a1a;border-radius:4px;height:16px;margin:0 8px;display:flex;align-items:center;padding:0 8px;">
+              <span style="font-size:8px;color:rgba(255,255,255,0.3);">shop.brand.in</span>
+            </div>
+          </div>
+          <div style="background:#050A05;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div style="width:50px;height:8px;background:linear-gradient(90deg,#00FF88,#00CC66);border-radius:4px;"></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div style="width:14px;height:14px;background:rgba(0,255,136,0.3);border-radius:3px;"></div>
+                <div style="width:35px;height:16px;background:linear-gradient(135deg,#00FF88,#00CC66);border-radius:4px;"></div>
+              </div>
+            </div>
+            <!-- Product grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <div style="background:#0A1E10;border:1px solid rgba(0,255,136,0.2);border-radius:6px;overflow:hidden;">
+                <div style="height:42px;background:linear-gradient(135deg,#0D2414,#0A1E10);display:flex;align-items:center;justify-content:center;font-size:14px;">👟</div>
+                <div style="padding:5px;">
+                  <div style="width:80%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:3px;"></div>
+                  <div style="width:50%;height:4px;background:rgba(0,255,136,0.7);border-radius:2px;"></div>
+                </div>
+              </div>
+              <div style="background:#0A1E10;border:1px solid rgba(0,255,136,0.2);border-radius:6px;overflow:hidden;">
+                <div style="height:42px;background:linear-gradient(135deg,#0D2414,#0A1E10);display:flex;align-items:center;justify-content:center;font-size:14px;">👜</div>
+                <div style="padding:5px;">
+                  <div style="width:70%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:3px;"></div>
+                  <div style="width:45%;height:4px;background:rgba(0,255,136,0.7);border-radius:2px;"></div>
+                </div>
+              </div>
+              <div style="background:#0A1E10;border:1px solid rgba(0,255,136,0.2);border-radius:6px;overflow:hidden;">
+                <div style="height:42px;background:linear-gradient(135deg,#0D2414,#0A1E10);display:flex;align-items:center;justify-content:center;font-size:14px;">⌚</div>
+                <div style="padding:5px;">
+                  <div style="width:75%;height:4px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:3px;"></div>
+                  <div style="width:55%;height:4px;background:rgba(0,255,136,0.7);border-radius:2px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0D0D0D;padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:2px;">E-Commerce Store</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Product grid · Cart · Payment ready</div>
+        </div>
+      </div>
+
+      <!-- Portfolio Site -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(170,68,255,0.35);">
+        <div style="background:#080808;">
+          <div style="background:#111;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #1a1a1a;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FF5F57;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#FFBD2E;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#28CA41;"></div>
+            <div style="flex:1;background:#1a1a1a;border-radius:4px;height:16px;margin:0 8px;display:flex;align-items:center;padding:0 8px;">
+              <span style="font-size:8px;color:rgba(255,255,255,0.3);">portfolio.design</span>
+            </div>
+          </div>
+          <div style="background:linear-gradient(180deg,#0D0820,#000);padding:14px;">
+            <!-- Full-width hero image -->
+            <div style="background:linear-gradient(135deg,#1A0D33,#0D0820);border-radius:6px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;background:linear-gradient(135deg,#AA44FF,#6600CC);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">✦</div>
+              <div>
+                <div style="width:100px;height:7px;background:rgba(255,255,255,0.7);border-radius:3px;margin-bottom:5px;"></div>
+                <div style="width:80px;height:5px;background:rgba(170,68,255,0.6);border-radius:2px;"></div>
+              </div>
+            </div>
+            <!-- Masonry style grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div style="background:rgba(170,68,255,0.1);border:1px solid rgba(170,68,255,0.2);border-radius:5px;height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;">🎨</div>
+              <div style="background:rgba(170,68,255,0.08);border:1px solid rgba(170,68,255,0.15);border-radius:5px;height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;">🖼️</div>
+              <div style="background:rgba(170,68,255,0.12);border:1px solid rgba(170,68,255,0.2);border-radius:5px;height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;">📸</div>
+              <div style="background:rgba(170,68,255,0.06);border:1px solid rgba(170,68,255,0.15);border-radius:5px;height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;">🎬</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0D0D0D;padding:10px 14px;">
+          <div style="font-weight:700;font-size:13px;color:#fff;margin-bottom:2px;">Creative Portfolio Site</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);">Animated · Showcase-ready · Responsive</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process" class="section-pad">
+  <div class="section-center">
+    <span class="section-eyebrow">How It Works</span>
+    <h2 class="section-title">From idea to delivery</h2>
+    <p class="section-desc">A streamlined creative process that keeps you in the loop at every step.</p>
+  </div>
+
+  <div class="process-grid fade-up">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Share Your Brief</h3>
+      <p class="step-desc">Tell us what you need — a quick form or a message. We'll understand your brand, goals, and vision within hours.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">We Start Creating</h3>
+      <p class="step-desc">Our team dives in immediately. You'll see a first draft faster than you'd expect, always aligned to your style.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Review &amp; Refine</h3>
+      <p class="step-desc">Share feedback and we'll refine until it's exactly right. No extra charges for revisions within scope.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Receive &amp; Launch</h3>
+      <p class="step-desc">Get your polished final files in all formats — ready to publish, upload, or go live immediately.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad">
+  <div class="section-center">
+    <span class="section-eyebrow">Client Love</span>
+    <h2 class="section-title">What our clients say</h2>
+    <p class="section-desc">Real results from real creators, businesses, and brands who trusted MOXS STUDIO.</p>
+  </div>
+
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My YouTube CTR jumped from 4% to 11% after switching to MOXS thumbnails. The designs are absolutely fire — worth every paisa."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(0,170,255,0.15);color:#00C8FF;">AR</div>
+        <div>
+          <div class="author-name">Arjun Rawat</div>
+          <div class="author-role">YouTube Creator · 180K subs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"They built our e-commerce site in 5 days and it looks like a premium brand agency made it. We've tripled our online sales since launch."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(0,255,136,0.12);color:#00FF88;">PS</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-role">Founder · StyleNest India</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The video edits MOXS delivers are cinematic — my Instagram Reels went viral twice in one month. Fast delivery, great communication."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(170,68,255,0.12);color:#AA44FF;">RK</div>
+        <div>
+          <div class="author-name">Rahul Khanna</div>
+          <div class="author-role">Content Creator · Influencer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing" class="section-pad">
+  <div class="section-center">
+    <span class="section-eyebrow">Pricing</span>
+    <h2 class="section-title">Transparent, simple pricing</h2>
+    <p class="section-desc">Start with a ₹10 trial. Scale when you're ready.</p>
+  </div>
+
+  <div class="pricing-grid fade-up">
+    <div class="pricing-card">
+      <div class="pricing-plan">Starter</div>
+      <div class="pricing-price">₹<span></span>799<span style="font-size:16px">/project</span></div>
+      <div class="pricing-period">Single service delivery</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>1 Service of your choice</li>
+        <li>2 Revision rounds</li>
+        <li>48-hour delivery</li>
+        <li>All source files included</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <div style="margin-top:28px;">
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;padding:14px;">Get Started</a>
+      </div>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-plan">Growth</div>
+      <div class="pricing-price">₹<span></span>2,499<span style="font-size:16px">/mo</span></div>
+      <div class="pricing-period">Monthly creative partnership</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>3 Services per month</li>
+        <li>Unlimited revisions</li>
+        <li>24-hour priority delivery</li>
+        <li>All source files included</li>
+        <li>Dedicated project manager</li>
+        <li>Social media graphics</li>
+      </ul>
+      <div style="margin-top:28px;">
+        <a href="#contact" class="btn-primary" style="display:block;text-align:center;padding:14px;">Choose Growth</a>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-plan">Studio</div>
+      <div class="pricing-price">₹<span></span>5,999<span style="font-size:16px">/mo</span></div>
+      <div class="pricing-period">Full-service creative studio</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Unlimited projects</li>
+        <li>All 4 services included</li>
+        <li>Same-day delivery</li>
+        <li>Brand strategy session</li>
+        <li>Dedicated creative team</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <div style="margin-top:28px;">
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;padding:14px;">Go Studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <span class="section-eyebrow">Get Started</span>
+  <h2 class="section-title" style="margin-bottom:16px;">Turn your ideas<br/>into reality ✨</h2>
+  <p style="font-size:16px;color:rgba(255,255,255,0.5);max-width:480px;margin:0 auto 40px;line-height:1.7;">
+    Start with a ₹10 trial and see why 200+ creators and businesses trust MOXS STUDIO to power their brand.
+  </p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20MOXS%20STUDIO%2C%20I%27d%20like%20to%20start%20my%20₹10%20trial!" class="btn-primary" style="font-size:16px;padding:18px 48px;">💬 WhatsApp Us Now</a>
+    <a href="mailto:studiomoxss@gmail.com" class="btn-outline" style="font-size:16px;padding:18px 48px;">📧 Email Us</a>
+  </div>
+  <p style="margin-top:20px;font-size:13px;color:rgba(255,255,255,0.25);">Typically reply within 1 hour · No commitment required</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">MOXS STUDIO</div>
+      <p class="footer-brand-desc">Your all-in-one creative partner for video editing, thumbnail design, website development, and graphic design. We bring ideas to life.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="YouTube">▶</a>
+        <a class="social-btn" href="#" title="Twitter">🐦</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Video Editing</a></li>
+        <li><a href="#">Thumbnail Design</a></li>
+        <li><a href="#">Website Development</a></li>
+        <li><a href="#">Graphic Designing</a></li>
+        <li><a href="#">Brand Identity</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:studiomoxss@gmail.com">studiomoxss@gmail.com</a></li>
+        <li><a href="#">WhatsApp Chat</a></li>
+        <li><a href="#">Instagram DM</a></li>
+        <li><a href="#">Work Inquiry</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 MOXS STUDIO. All rights reserved.</span>
+    <span style="color:rgba(0,170,255,0.5);">Made with ⚡ for creators &amp; brands</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--cyan)'
+        : 'rgba(255,255,255,0.65)';
+    });
+  });
+</script>
+</body>
+</html>
